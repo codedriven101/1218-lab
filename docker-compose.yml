@@ -1,0 +1,14 @@
+services:
+  lab:
+    image: node:26-alpine
+    working_dir: /app
+    # Mount the source so edits take effect on restart (dev loop); no build step needed.
+    volumes:
+      - ./server.js:/app/server.js:ro
+    command: node server.js
+    ports:
+      - "8080:8080"
+    environment:
+      # Change the flag per class if you like.
+      FLAG: "FLAG{sup3r_adm1n_1218_pwn3d}"
+    restart: unless-stopped
